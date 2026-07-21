@@ -33,6 +33,7 @@ runtime by `js/site.js`.
 | [`docs/index.html`](docs/index.html) | Homepage (section `home`). |
 | [`docs/mcpass/index.html`](docs/mcpass/index.html) | MCPass plugin documentation (section `mcpass`). |
 | [`docs/logs/index.html`](docs/logs/index.html) | Change log landing, mirroring the latest release (section `logs`). |
+| [`docs/logs/0/3/0/index.html`](docs/logs/0/3/0/index.html) | Permalink for the 0.3.0 release. |
 | [`docs/logs/0/2/0/index.html`](docs/logs/0/2/0/index.html) | Permalink for the 0.2.0 release. |
 | [`docs/logs/0/1/0/index.html`](docs/logs/0/1/0/index.html) | Permalink for the 0.1.0 release. |
 | [`docs/logs/0/0/0/index.html`](docs/logs/0/0/0/index.html) | Permalink for the 0.0.0 initial release. |

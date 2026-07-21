@@ -69,10 +69,9 @@
       <section id="one-active" class="section doc-section">
         <h2>One active pass</h2>
         <p>A player may own <strong>many passes at once, but only one is
-          active</strong>. Activating a pass — with its head or with
-          <code>/mcpass activate &lt;passId&gt;</code> — creates it if needed,
-          makes it active, and deactivates every other pass the identity owns, all
-          in one atomic operation.</p>
+          active</strong>. Activating a pass — done only by right-clicking its
+          Player Head — creates it if needed, makes it active, and deactivates every
+          other pass the identity owns, all in one atomic operation.</p>
       </section>
 
       <section id="identity" class="section doc-section">
@@ -89,24 +88,25 @@
       </section>
 
       <section id="menus" class="section doc-section">
-        <h2>Multi-tier menus</h2>
-        <p>Open the menus with <code>/mcpass gui [active|available|ended]</code>.
-          Inventory size scales with the number of passes (nine per row); when they
-          exceed one page the bottom row becomes Previous/Next navigation, and every
-          empty slot is a tooltip-less black stained glass pane.</p>
+        <h2>Player menus</h2>
+        <p>Open the menus with <code>/mcpass gui</code>. Both are a fixed six-row
+          inventory whose top five rows are the paginated content grid and whose
+          bottom row is a control bar; every empty slot is a tooltip-less black
+          stained glass pane. The page number is shown in the inventory title (for
+          example <code>Available Passes - Page 1</code>), not an item.</p>
         <div class="tier-grid">
           <div class="panel">
-            <div class="tier__label">Active</div>
-            <p>The single active pass, with points, progress, and remaining time.</p>
-          </div>
-          <div class="panel">
             <div class="tier__label">Available</div>
-            <p>Owned passes that are not active and have not ended.</p>
+            <p>Owned passes that are not active and have not ended. The control bar
+              shows your <strong>active pass at slot 49</strong>, <strong>Previous at
+              slot 48</strong>, <strong>Next at slot 50</strong>, and a button at
+              <strong>slot 53</strong> that opens the Unavailable menu.</p>
           </div>
           <div class="panel">
-            <div class="tier__label">Ended</div>
-            <p>Past passes, each labelled <span class="badge badge--ok">Succeeded</span>
-              or <span class="badge badge--warn">Expired</span>.</p>
+            <div class="tier__label">Unavailable</div>
+            <p>Ended passes, each labelled <span class="badge badge--ok">Succeeded</span>
+              or <span class="badge badge--warn">Expired</span> in its lore, with
+              <strong>Previous at slot 48</strong> and <strong>Next at slot 50</strong>.</p>
           </div>
         </div>
         <p style="margin-top:1rem">Each pass's display head comes from its database
@@ -126,16 +126,19 @@
         <div class="tier-grid">
           <div class="panel">
             <div class="tier__label">Selection</div>
-            <p>A read-only, paginated list of every pass. Click a pass to edit it, or
-              create one with <code>/mcpass editor &lt;passId&gt;</code> (creating a
-              new pass id needs <code>mcpass.create</code>).</p>
+            <p>A read-only, paginated list of every pass, titled
+              <code>Pass Editor - Page {n}</code>. Click a pass to edit it, or create
+              one with <code>/mcpass create &lt;passId&gt;</code> or
+              <code>/mcpass editor &lt;passId&gt;</code> (creating a new pass id needs
+              <code>mcpass.create</code>).</p>
           </div>
           <div class="panel">
             <div class="tier__label">Item editor</div>
-            <p>A six-row menu whose top five rows are a freely editable canvas and
-              whose bottom row holds Save, a page indicator, and the centered
-              Previous&nbsp;(slot 48), Set Custom Head&nbsp;(slot 49), and
-              Next&nbsp;(slot 50) controls.</p>
+            <p>A six-row menu titled <code>Pass {Id} Editor - Page {n}</code> whose
+              top five rows are a freely editable canvas and whose bottom row holds
+              Save&nbsp;(slot 46) and the centered Previous&nbsp;(slot 48), Set Custom
+              Head&nbsp;(slot 49), and Next&nbsp;(slot 50) controls. The page number
+              is in the title, not an item.</p>
           </div>
         </div>
         <p style="margin-top:1rem">Items keep their <strong>exact slot</strong> when
@@ -159,8 +162,8 @@
             menu with <strong>Save</strong> to keep your changes.</p></div>
         </div>
         <p style="margin-top:1rem">See the
-          <a href="../logs/0/2/0/index.html">0.2.0 change log</a> for the full list of
-          editor and permission changes.</p>
+          <a href="../logs/0/3/0/index.html">0.3.0 change log</a> for the full list of
+          menu, command, and editor changes.</p>
       </section>
 
       <section id="storage" class="section doc-section">
@@ -191,10 +194,10 @@
               <tr><th>Command</th><th>Description</th><th>Permission</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>/mcpass gui [tier]</code></td><td>Open the Active, Available, or Ended menu.</td><td>—</td></tr>
+              <tr><td><code>/mcpass gui</code></td><td>Open the Available menu (the Unavailable menu is reached from a button inside it).</td><td>—</td></tr>
               <tr><td><code>/mcpass list</code></td><td>List your active identity's passes.</td><td>—</td></tr>
               <tr><td><code>/mcpass active</code></td><td>Show your active pass and points.</td><td>—</td></tr>
-              <tr><td><code>/mcpass activate &lt;passId&gt;</code></td><td>Activate a pass.</td><td>—</td></tr>
+              <tr><td><code>/mcpass create &lt;passId&gt; [headTexture]</code></td><td>Create a pass definition. The head texture is optional; omit it for the default plain head.</td><td><code>mcpass.create</code></td></tr>
               <tr><td><code>/mcpass editor [passId]</code></td><td>Open the pass item editor (selection menu, or a pass directly). Naming a pass that does not exist creates it.</td><td><code>mcpass.editor</code>; new pass id also needs <code>mcpass.create</code></td></tr>
               <tr><td><code>/mcpass give &lt;passId&gt; [player]</code></td><td>Give a pass activation head.</td><td><code>mcpass.admin</code></td></tr>
               <tr><td><code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code></td><td>Set a pass's head texture.</td><td><code>mcpass.admin</code></td></tr>
