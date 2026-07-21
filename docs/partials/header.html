@@ -1,0 +1,24 @@
+<header class="site-header">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="nav__brand" href="{{ROOT}}index.html">
+      <span class="nav__brand-mark" aria-hidden="true">M</span>
+      MCBelith
+    </a>
+
+    <button class="nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <ul class="nav__links" id="nav-links">
+      <li><a class="nav__link" data-section="home" href="{{ROOT}}index.html">Home</a></li>
+      <li><a class="nav__link" data-section="mcpass" href="{{ROOT}}mcpass/index.html">MCPass</a></li>
+      <li class="nav__spacer">
+        <a class="nav__link nav__link--cta" href="https://github.com/MCBelith/mcpass" rel="noopener">GitHub ↗</a>
+      </li>
+    </ul>
+  </nav>
+</header>
