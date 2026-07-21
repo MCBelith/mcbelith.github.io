@@ -112,8 +112,9 @@
         <p style="margin-top:1rem">Each pass's display head comes from its database
           definition (<code>mcpass_id.head_texture</code>, a Base64 profile value) —
           the old <code>texture:</code> config section has been removed. Set a texture
-          with <code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code>; a pass
-          without one renders as a plain Player Head.</p>
+          with <code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code> or from the
+          editor's <strong>Set Custom Head</strong> button; a pass without one renders
+          as a plain Player Head.</p>
       </section>
 
       <section id="editor" class="section doc-section">
@@ -126,12 +127,15 @@
           <div class="panel">
             <div class="tier__label">Selection</div>
             <p>A read-only, paginated list of every pass. Click a pass to edit it, or
-              create one with <code>/mcpass editor &lt;passId&gt;</code>.</p>
+              create one with <code>/mcpass editor &lt;passId&gt;</code> (creating a
+              new pass id needs <code>mcpass.create</code>).</p>
           </div>
           <div class="panel">
             <div class="tier__label">Item editor</div>
             <p>A six-row menu whose top five rows are a freely editable canvas and
-              whose bottom row holds Previous, a page indicator, Save, and Next.</p>
+              whose bottom row holds Save, a page indicator, and the centered
+              Previous&nbsp;(slot 48), Set Custom Head&nbsp;(slot 49), and
+              Next&nbsp;(slot 50) controls.</p>
           </div>
         </div>
         <p style="margin-top:1rem">Items keep their <strong>exact slot</strong> when
@@ -139,7 +143,15 @@
           items. Empty slots show a tooltip-less black stained glass filler that is
           stripped on save. <strong>Save</strong> writes the current page to the
           database as Base64 and immediately re-opens it, so what you see always
-          matches what is stored.</p>
+          matches what is stored. The <strong>Previous</strong> and
+          <strong>Next</strong> arrows appear only when there is a page to turn to.</p>
+        <p style="margin-top:1rem"><strong>Set Custom Head</strong> (slot 49) copies
+          the texture of a player head you are holding onto the pass, so it renders
+          with that head in every menu — the in-game equivalent of
+          <code>/mcpass texture</code>, with no Base64 string to paste. Creating a
+          brand-new pass id is gated behind its own <code>mcpass.create</code>
+          permission, so editing existing passes and defining new ones can be granted
+          separately.</p>
         <div class="callout callout--warn">
           <span class="callout__icon" aria-hidden="true">!</span>
           <div><p>The editor is intended for operators, typically in creative mode.
@@ -147,8 +159,8 @@
             menu with <strong>Save</strong> to keep your changes.</p></div>
         </div>
         <p style="margin-top:1rem">See the
-          <a href="../logs/0/1/0/index.html">0.1.0 change log</a> for the full list of
-          editor and schema changes.</p>
+          <a href="../logs/0/2/0/index.html">0.2.0 change log</a> for the full list of
+          editor and permission changes.</p>
       </section>
 
       <section id="storage" class="section doc-section">
@@ -183,7 +195,7 @@
               <tr><td><code>/mcpass list</code></td><td>List your active identity's passes.</td><td>—</td></tr>
               <tr><td><code>/mcpass active</code></td><td>Show your active pass and points.</td><td>—</td></tr>
               <tr><td><code>/mcpass activate &lt;passId&gt;</code></td><td>Activate a pass.</td><td>—</td></tr>
-              <tr><td><code>/mcpass editor [passId]</code></td><td>Open the pass item editor (selection menu, or a pass directly).</td><td><code>mcpass.editor</code></td></tr>
+              <tr><td><code>/mcpass editor [passId]</code></td><td>Open the pass item editor (selection menu, or a pass directly). Naming a pass that does not exist creates it.</td><td><code>mcpass.editor</code>; new pass id also needs <code>mcpass.create</code></td></tr>
               <tr><td><code>/mcpass give &lt;passId&gt; [player]</code></td><td>Give a pass activation head.</td><td><code>mcpass.admin</code></td></tr>
               <tr><td><code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code></td><td>Set a pass's head texture.</td><td><code>mcpass.admin</code></td></tr>
             </tbody>
