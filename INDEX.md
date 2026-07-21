@@ -32,6 +32,9 @@ runtime by `js/site.js`.
 |---|---|
 | [`docs/index.html`](docs/index.html) | Homepage (section `home`). |
 | [`docs/mcpass/index.html`](docs/mcpass/index.html) | MCPass plugin documentation (section `mcpass`). |
+| [`docs/logs/index.html`](docs/logs/index.html) | Change log landing, mirroring the latest release (section `logs`). |
+| [`docs/logs/0/1/0/index.html`](docs/logs/0/1/0/index.html) | Permalink for the 0.1.0 release. |
+| [`docs/logs/0/0/0/index.html`](docs/logs/0/0/0/index.html) | Permalink for the 0.0.0 initial release. |
 
 ### Theme — CSS
 
@@ -42,6 +45,7 @@ runtime by `js/site.js`.
 | [`docs/css/shared/components.css`](docs/css/shared/components.css) | Cards, accordions, tables, badges, buttons, callouts. |
 | [`docs/css/home/home.css`](docs/css/home/home.css) | Home page-specific layout. |
 | [`docs/css/mcpass/mcpass.css`](docs/css/mcpass/mcpass.css) | MCPass page-specific layout. |
+| [`docs/css/logs/logs.css`](docs/css/logs/logs.css) | Change log page-specific layout. |
 
 ### Scripts & partials
 
