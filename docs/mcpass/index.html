@@ -44,6 +44,7 @@
         <a class="chip" href="#one-active">One active pass</a>
         <a class="chip" href="#identity">Identity binding</a>
         <a class="chip" href="#menus">Menus</a>
+        <a class="chip" href="#editor">Editor</a>
         <a class="chip" href="#storage">Storage</a>
         <a class="chip" href="#commands">Commands</a>
         <a class="chip" href="#schema">Schema</a>
@@ -108,10 +109,46 @@
               or <span class="badge badge--warn">Expired</span>.</p>
           </div>
         </div>
-        <p style="margin-top:1rem">Pass display items support custom textures from
-          <code>config.yml</code>: a valid <code>custom_model_id</code> is applied as
-          CustomModelData; otherwise a <code>head_custom_texture</code> Base64 value
-          is applied to a Player Head; otherwise a plain Player Head is used.</p>
+        <p style="margin-top:1rem">Each pass's display head comes from its database
+          definition (<code>mcpass_id.head_texture</code>, a Base64 profile value) —
+          the old <code>texture:</code> config section has been removed. Set a texture
+          with <code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code>; a pass
+          without one renders as a plain Player Head.</p>
+      </section>
+
+      <section id="editor" class="section doc-section">
+        <h2>In-game editor</h2>
+        <p>Operators design a pass's items in-game with
+          <code>/mcpass editor</code> (permission <code>mcpass.editor</code>, op by
+          default), so passes are defined in the database rather than a config file.
+          The editor has two tiers:</p>
+        <div class="tier-grid">
+          <div class="panel">
+            <div class="tier__label">Selection</div>
+            <p>A read-only, paginated list of every pass. Click a pass to edit it, or
+              create one with <code>/mcpass editor &lt;passId&gt;</code>.</p>
+          </div>
+          <div class="panel">
+            <div class="tier__label">Item editor</div>
+            <p>A six-row menu whose top five rows are a freely editable canvas and
+              whose bottom row holds Previous, a page indicator, Save, and Next.</p>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Items keep their <strong>exact slot</strong> when
+          saved, so custom layouts are preserved, and a pass can hold several pages of
+          items. Empty slots show a tooltip-less black stained glass filler that is
+          stripped on save. <strong>Save</strong> writes the current page to the
+          database as Base64 and immediately re-opens it, so what you see always
+          matches what is stored.</p>
+        <div class="callout callout--warn">
+          <span class="callout__icon" aria-hidden="true">!</span>
+          <div><p>The editor is intended for operators, typically in creative mode.
+            Placing an item consumes it into the layout, like a kit editor — close the
+            menu with <strong>Save</strong> to keep your changes.</p></div>
+        </div>
+        <p style="margin-top:1rem">See the
+          <a href="../logs/0/1/0/index.html">0.1.0 change log</a> for the full list of
+          editor and schema changes.</p>
       </section>
 
       <section id="storage" class="section doc-section">
@@ -146,17 +183,26 @@
               <tr><td><code>/mcpass list</code></td><td>List your active identity's passes.</td><td>—</td></tr>
               <tr><td><code>/mcpass active</code></td><td>Show your active pass and points.</td><td>—</td></tr>
               <tr><td><code>/mcpass activate &lt;passId&gt;</code></td><td>Activate a pass.</td><td>—</td></tr>
+              <tr><td><code>/mcpass editor [passId]</code></td><td>Open the pass item editor (selection menu, or a pass directly).</td><td><code>mcpass.editor</code></td></tr>
               <tr><td><code>/mcpass give &lt;passId&gt; [player]</code></td><td>Give a pass activation head.</td><td><code>mcpass.admin</code></td></tr>
+              <tr><td><code>/mcpass texture &lt;passId&gt; &lt;base64&gt;</code></td><td>Set a pass's head texture.</td><td><code>mcpass.admin</code></td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="schema" class="doc-section">
+      <section id="schema" class="section doc-section">
+        <h2>Database schema</h2>
+        <p>Pass data spans three tables (or their document equivalents): ownership,
+          pass definitions, and editor item pages.</p>
         <div class="accordion">
-          <details class="acc">
-            <summary>The <code>mcpass</code> table schema</summary>
+          <details class="acc" open>
+            <summary>The <code>mcpass_accounts</code> table (ownership)</summary>
             <div class="acc__body">
+              <p>Ownership rows (formerly the <code>mcpass</code> table). The
+                <code>account_type</code> and <code>account_uuid</code> columns
+                generalize ownership beyond a single identity; MCPass always writes
+                <code>account_type = "identity"</code> with the active identity UUID.</p>
               <div class="table-wrap">
                 <table>
                   <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
@@ -164,9 +210,49 @@
                     <tr><td><code>id</code></td><td>BIGINT AUTO_INCREMENT PK</td><td>Row id.</td></tr>
                     <tr><td><code>identity_uuid</code></td><td>VARCHAR(36) NOT NULL</td><td>Owning identity UUID.</td></tr>
                     <tr><td><code>mcpass_id</code></td><td>VARCHAR(255) NOT NULL</td><td>Pass definition code.</td></tr>
+                    <tr><td><code>account_type</code></td><td>VARCHAR(64) NOT NULL DEFAULT 'identity'</td><td>Account kind (identity, world, guild, clan…).</td></tr>
+                    <tr><td><code>account_uuid</code></td><td>VARCHAR(36)</td><td>Account UUID; equals the identity for identity accounts.</td></tr>
                     <tr><td><code>is_active</code></td><td>BOOLEAN NOT NULL DEFAULT FALSE</td><td>The active pass.</td></tr>
                     <tr><td><code>points</code></td><td>INT NOT NULL DEFAULT 0</td><td>Progress points.</td></tr>
                     <tr><td><code>time_end</code></td><td>TIMESTAMP NULL</td><td>Expiry, or null.</td></tr>
+                    <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Creation time.</td></tr>
+                    <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>Last update time.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>The <code>mcpass_id</code> table (pass definitions)</summary>
+            <div class="acc__body">
+              <p>One row per pass, holding the head texture shown in the menus (the
+                Base64 value that replaced the old config section).</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>id</code></td><td>VARCHAR(255) PRIMARY KEY</td><td>Pass id (its name).</td></tr>
+                    <tr><td><code>head_texture</code></td><td>TEXT NOT NULL</td><td>Base64 head texture; blank for a plain head.</td></tr>
+                    <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Creation time.</td></tr>
+                    <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>Last update time.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>The <code>mcpass_items</code> table (editor item pages)</summary>
+            <div class="acc__body">
+              <p>The item layouts built in the editor, one row per page, so a pass can
+                hold several pages. <code>contents</code> is the Base64 serialization
+                of the page's canvas, preserving each item's slot.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>pass_id</code></td><td>VARCHAR(255) NOT NULL → <code>mcpass_id(id)</code></td><td>Owning pass.</td></tr>
+                    <tr><td><code>index</code></td><td>INT NOT NULL DEFAULT 1</td><td>One-based page index (quoted, a reserved word).</td></tr>
+                    <tr><td><code>contents</code></td><td>TEXT</td><td>Base64 item layout for the page.</td></tr>
                     <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>Creation time.</td></tr>
                     <tr><td><code>updated_at</code></td><td>TIMESTAMP</td><td>Last update time.</td></tr>
                   </tbody>
