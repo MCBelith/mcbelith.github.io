@@ -54,15 +54,19 @@
       <section id="activation" class="section doc-section">
         <h2>Player Head activation</h2>
         <p>A pass is activated with a specific in-game item — a
-          <strong>Player Head</strong> tagged with the pass it activates.
-          Right-clicking the head activates that pass for the player's active
-          identity. Admins hand these out with
-          <code>/mcpass give &lt;passId&gt; [player]</code>.</p>
+          <strong>Player Head</strong> tagged in its persistent data container
+          with the <code>mcpass_id</code> it activates and an
+          <code>account_type</code>. Right-clicking the head activates that pass
+          for the player's active identity when the account type is
+          <code>identity</code>. Admins hand these out with
+          <code>/mcpass give &lt;passId&gt; [player]</code>, and a player can grab
+          their own with <code>/mcpass get &lt;passId&gt;</code>.</p>
         <div class="callout callout--info">
           <span class="callout__icon" aria-hidden="true">ℹ</span>
-          <div><p>The pass code is stored in the item's persistent data container,
-            so the head is self-describing and survives being dropped, stored, or
-            traded.</p></div>
+          <div><p>Activation reads <strong>only</strong> the persistent data
+            container — never the item's name or lore, which players can rename or
+            relore freely — so the head is self-describing and survives being
+            dropped, stored, renamed, or traded.</p></div>
         </div>
       </section>
 
@@ -136,9 +140,10 @@
             <div class="tier__label">Item editor</div>
             <p>A six-row menu titled <code>Pass {Id} Editor - Page {n}</code> whose
               top five rows are a freely editable canvas and whose bottom row holds
-              Save&nbsp;(slot 46) and the centered Previous&nbsp;(slot 48), Set Custom
-              Head&nbsp;(slot 49), and Next&nbsp;(slot 50) controls. The page number
-              is in the title, not an item.</p>
+              an in-memory countdown&nbsp;(slot 45), Save&nbsp;(slot 46), and the
+              centered Previous&nbsp;(slot 48), Set Custom Head&nbsp;(slot 49), and
+              Next&nbsp;(slot 50) controls. The page number is in the title, not an
+              item.</p>
           </div>
         </div>
         <p style="margin-top:1rem">Items keep their <strong>exact slot</strong> when
@@ -161,9 +166,15 @@
             Placing an item consumes it into the layout, like a kit editor — close the
             menu with <strong>Save</strong> to keep your changes.</p></div>
         </div>
+        <p style="margin-top:1rem"><strong>Bounded memory.</strong> The editor loads
+          only the page you open, never every page of every pass. A loaded page stays
+          in memory while anyone is viewing it and for
+          <code>GUI.in_memory_count_down</code> minutes (default 5) after the last
+          viewer leaves; reopening the page resets that countdown, which the clock at
+          slot 45 shows.</p>
         <p style="margin-top:1rem">See the
-          <a href="../logs/0/3/0/index.html">0.3.0 change log</a> for the full list of
-          menu, command, and editor changes.</p>
+          <a href="../logs/0/4/0/index.html">0.4.0 change log</a> for the full list of
+          activation, command, and editor changes.</p>
       </section>
 
       <section id="storage" class="section doc-section">
@@ -195,6 +206,7 @@
             </thead>
             <tbody>
               <tr><td><code>/mcpass gui</code></td><td>Open the Available menu (the Unavailable menu is reached from a button inside it).</td><td>—</td></tr>
+              <tr><td><code>/mcpass get &lt;passId&gt;</code></td><td>Get your own activation item for an existing pass, to right-click and activate it.</td><td>—</td></tr>
               <tr><td><code>/mcpass list</code></td><td>List your active identity's passes.</td><td>—</td></tr>
               <tr><td><code>/mcpass active</code></td><td>Show your active pass and points.</td><td>—</td></tr>
               <tr><td><code>/mcpass create &lt;passId&gt; [headTexture]</code></td><td>Create a pass definition. The head texture is optional; omit it for the default plain head.</td><td><code>mcpass.create</code></td></tr>
